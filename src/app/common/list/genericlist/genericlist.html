@@ -1,0 +1,116 @@
+@if (isLoading()) {
+
+
+<button matButton (click)="addProduct()">Add Product</button>
+
+<!-- Filters 
+
+
+
+<table mat-table [dataSource]="productdataSource" class="mat-elevation-z8" (matSortChange)="sortData($event)" matSort>
+    // We need to keep MatSort in last
+
+    @for (field of prodfields; track $index) {
+    @if (field.required === true ) {
+    <ng-container matColumnDef="{{field.name}}">
+
+        <th mat-sort-header mat-header-cell *matHeaderCellDef> {{field.label}} 
+
+             <mat-form-field>
+            <mat-label>Filter</mat-label>
+            <input matInput (keyup)="applyFilter($event)" placeholder="Ex. ium" #input>
+            </mat-form-field>
+
+        </th>
+
+          
+
+        @if (field.name === 'prodName' ) {
+            
+            <td mat-cell *matCellDef="let element"> <span class="demo-section" [matBadge]="element['qty']"
+                [matBadgeHidden]="element['BadgeHHidden']" matBadgeOverlap="false"> {{element[field.name]}}</span> </td>
+        
+           
+            <td mat-cell *matCellDef="let element"> <span class="demo-section" [matBadge]="element['reoderlevel']"
+                [matBadgeHidden]="element['BadgeHHidden']" matBadgeOverlap="false"> {{element[field.name]}}</span> </td>     
+        }''
+        else
+        <td mat-cell *matCellDef="let element"> {{element[field.name]}} </td>
+    </ng-container>
+    }
+    }
+    //
+    <ng-container matColumnDef="Edit">
+        <th mat-header-cell *matHeaderCellDef> Action </th>
+
+        <td mat-cell *matCellDef="let element">
+            <button matButton (click)="openUpdateDialog(element.prodid)">
+                <mat-icon aria-hidden="false" style="color:blue;" fontIcon="edit"></mat-icon>
+            </button>
+            <button matButton (click)="openDeleteDialog(element.prodid)">
+                <mat-icon aria-hidden="false" style="color: red;" fontIcon="delete"></mat-icon>
+            </button>
+        </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="columnsToDisplay"></tr>
+    <tr mat-row *matRowDef="let row; columns: columnsToDisplay;"></tr>
+  <!-- Row shown when there is no matching data. -->
+<!-- 
+  <tr class="mat-row" *matNoDataRow>  -->
+ <!--   <td class="mat-cell" colspan="4">No data matching the filter "{{input.value}}"</td>  -->
+    <!--
+  </tr>
+</table> -->
+
+<mat-paginator #paginator [pageSizeOptions]="[5, 10, 25, 100]" showFirstLastButtons>
+</mat-paginator>
+
+
+}
+<!--
+}
+-->
+ 
+<!--  This Section  is for the Dialog -->
+<form [formGroup]="_formgroup">
+    <ng-template #dialogRef>
+
+        <mat-dialog-content>
+
+
+            @for (field of listfields; track $index) {
+             @if (field.required === true ) {
+            <mat-form-field>
+                <mat-label>{{field.label}}</mat-label>
+                <input matInput [formControlName]="field.name" />
+            </mat-form-field>
+             }
+            }
+
+            <!---
+            
+            <mat-form-field>
+                 <mat-label>Product Name</mat-label>
+                <input matInput [(ngModel)]="productname" />
+            </mat-form-field>
+            -->
+        </mat-dialog-content>
+
+        <mat-dialog-actions>
+            <button matButton (click)="onCancelClick()">Cancel</button>
+            <button matButton (click)="productupdate()" cdkFocusInitial>Update</button>
+        </mat-dialog-actions>
+
+    </ng-template>
+
+    <ng-template #dialogDeleteConfirmation>
+        <mat-dialog-content>
+            <mat-label>"Are you sure you want to delete this product?"</mat-label>
+        </mat-dialog-content>
+        <mat-dialog-actions>
+            <button matButton (click)="onCancelClick()">No</button>
+            <button matButton (click)="productDelete()" cdkFocusInitial>Yes</button>
+        </mat-dialog-actions>
+    </ng-template>
+</form>

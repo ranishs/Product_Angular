@@ -1,0 +1,20 @@
+<!--  This Section  is for the Dialog -->
+  @if (isformloaded()) {
+<form [formGroup]="NewProductForm">
+
+  <mat-dialog-content>
+
+    @for (field of prodfields; track $index) {
+    <mat-form-field>
+      <mat-label>{{field.label}}</mat-label>
+      <input matInput [formControlName]="field.name" [type] = "field.type" [placeholder] =  "field.label"  [required]="field.required" />
+    </mat-form-field>
+    }
+  </mat-dialog-content>
+  <mat-dialog-actions>
+    <button matButton (click)="onCancelClick()">Cancel</button>
+    <button matButton (click)="addProduct()" cdkFocusInitial>Add Product</button>
+  </mat-dialog-actions>
+
+</form>
+}
